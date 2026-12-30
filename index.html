@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}</style>
+<title>Yashank Studio</title>
+<meta name="claude:search" content="A music studio site for Yashank with two original songs, BEDROCK BREAKER and तेरे बिना भी. Visitors press play, watch the waveform and vinyl record move, and seek through each track.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;600&family=Noto+Sans+Devanagari:wght@700;800&display=swap">
+<style>
+/* layout: big name + spinning record, then one track strip per song */
+:root{color-scheme:dark;--bg:#100d14;--panel:#1a1622;--line:#322b3f;--fg:#f4efe6;--mute:#a69db4;--accent:#ff7a1a;
+--display:'Anton','Noto Sans Devanagari',Impact,sans-serif;--body:'Space Grotesk','Noto Sans Devanagari',system-ui,sans-serif}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px}
+main{max-width:960px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero{display:flex;flex-wrap:wrap-reverse;align-items:center;justify-content:space-between;gap:32px;padding-block:24px 48px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(4rem,17vw,9rem);line-height:.95;margin:0;text-transform:uppercase;letter-spacing:.01em}
+h1 span{display:block;font-family:var(--body);font-weight:600;font-size:clamp(1rem,3vw,1.4rem);letter-spacing:.5em;color:var(--accent);margin-top:12px}
+.hero p{color:var(--mute);margin:20px 0 0;max-width:34ch}
+.disc{width:min(260px,64vw);aspect-ratio:1;border-radius:50%;margin-inline:auto;display:grid;place-items:center;
+background:radial-gradient(circle,transparent 0 33%,#000a 33% 34%,transparent 34%),repeating-radial-gradient(circle,#09080b 0 3px,#1d1a23 3px 4px);
+box-shadow:0 0 0 1px var(--line),0 24px 60px #0008;animation:spin 3s linear infinite paused}
+.disc.on{animation-play-state:running}
+.label{width:34%;aspect-ratio:1;border-radius:50%;background:var(--accent);display:grid;place-items:center;font-family:var(--display);font-size:2.6rem;color:#100d14}
+@keyframes spin{to{transform:rotate(360deg)}}
+h2{font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin:0 0 16px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+li{--c:var(--accent);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px 16px;align-items:center}
+li.cur{border-color:var(--c)}
+button{width:56px;height:56px;border-radius:50%;border:0;background:var(--c);color:#100d14;cursor:pointer;display:grid;place-items:center}
+button svg{width:22px;height:22px;fill:currentColor}
+button:focus-visible,.wave:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+h3{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(1.4rem,5.5vw,2.4rem);line-height:1.35;overflow-wrap:anywhere}
+h3:lang(hi){font-family:'Noto Sans Devanagari',sans-serif;font-weight:800}
+.by{color:var(--mute);font-size:.85rem}
+.time{font-variant-numeric:tabular-nums;color:var(--mute);font-size:.85rem;align-self:start}
+.wave{grid-column:1/-1;position:relative;height:64px;cursor:pointer}
+.wave svg{width:100%;height:100%;display:block}
+.wave rect{fill:var(--line)}
+.wave rect.done{fill:var(--c)}
+.err{grid-column:1/-1;color:#ffb4a8;margin:0}
+footer{margin-top:48px;color:var(--mute);font-size:.85rem}
+@media (max-width:480px){li{grid-template-columns:auto minmax(0,1fr);padding:16px}.time{grid-column:1/-1;order:3}}
+@media (prefers-reduced-motion:reduce){.disc{animation:none}}
+</style>
+<main>
+<header class="hero">
+<div><h1>Yashank<span>SONG STUDIO</span></h1><p>Original songs by Yashank. Press play and listen.</p></div>
+<div class="disc" id="disc" aria-hidden="true"><div class="label">Y</div></div>
+</header>
+<h2>Songs</h2>
+<ol id="list"></ol>
+<footer>© 2026 Yashank</footer>
+</main>
+<script>
+const T=[{"file": "bedrock-breaker.mp3", "title": "BEDROCK BREAKER", "lang": "en", "color": "#ff7a1a", "peaks": [19, 19, 27, 31, 28, 28, 29, 43, 25, 28, 26, 43, 33, 30, 46, 38, 45, 42, 52, 36, 39, 60, 39, 51, 41, 44, 34, 35, 37, 51, 59, 40, 66, 47, 56, 58, 53, 62, 60, 59, 48, 61, 59, 42, 48, 42, 48, 47, 38, 49, 51, 50, 44, 44, 41, 18, 45, 49, 43, 42, 44, 55, 53, 52, 60, 83, 79, 81, 71, 77, 77, 85, 39, 56, 59, 68, 61, 73, 52, 67, 63, 65, 67, 64, 70, 79, 53, 52, 100, 100, 96, 86, 72, 68, 63, 75], "dur": 174}, {"file": "tere-bina-bhi.mp3", "title": "तेरे बिना भी", "lang": "hi", "color": "#ff4f8b", "peaks": [14, 43, 39, 31, 31, 44, 48, 76, 54, 48, 63, 34, 44, 45, 50, 62, 68, 53, 77, 76, 67, 82, 73, 63, 85, 71, 75, 72, 74, 73, 69, 71, 58, 54, 71, 92, 82, 81, 85, 72, 84, 90, 73, 88, 73, 68, 56, 69, 91, 77, 90, 79, 68, 65, 71, 75, 64, 65, 72, 74, 72, 77, 83, 84, 83, 80, 80, 81, 94, 86, 85, 83, 79, 74, 75, 100, 81, 80, 87, 81, 92, 98, 96, 78, 94, 87, 81, 68, 83, 65, 40, 72, 79, 80, 71, 16], "dur": 222}];
+const PLAY='<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const disc=document.getElementById('disc');
+const P=T.map((t,i)=>{
+ const li=document.createElement('li');li.style.setProperty('--c',t.color);
+ li.innerHTML=`<button type="button"></button><div><h3 lang="${t.lang}">${t.title}</h3><div class="by">Yashank</div></div><span class="time"></span>
+ <div class="wave" role="slider" tabindex="0" aria-label="Seek ${t.title}" aria-valuemin="0" aria-valuemax="${t.dur}"><svg viewBox="0 0 ${t.peaks.length*4} 100" preserveAspectRatio="none">${t.peaks.map((h,k)=>`<rect x="${k*4}" y="${(100-h)/2}" width="2.4" height="${h}"/>`).join('')}</svg></div>`;
+ document.getElementById('list').append(li);
+ const a=new Audio(t.file);a.preload='metadata';
+ const b=li.querySelector('button'),time=li.querySelector('.time'),w=li.querySelector('.wave'),bars=li.querySelectorAll('rect');
+ const draw=()=>{const f=a.currentTime/(a.duration||t.dur);bars.forEach((r,k)=>r.classList.toggle('done',k/bars.length<f));
+  time.textContent=fmt(a.currentTime)+' / '+fmt(a.duration||t.dur);w.setAttribute('aria-valuenow',Math.round(a.currentTime))};
+ const state=()=>{const on=!a.paused;b.innerHTML=on?PAUSE:PLAY;b.setAttribute('aria-label',(on?'Pause ':'Play ')+t.title);li.classList.toggle('cur',on);
+  disc.classList.toggle('on',P.some(p=>!p.paused));if(on)disc.firstChild.style.background=t.color};
+ const fail=()=>{if(!li.querySelector('.err'))li.insertAdjacentHTML('beforeend','<p class="err">This song did not load. Refresh the page and press play again.</p>')};
+ const play=()=>a.play().catch(e=>{if(e.name!=='AbortError')fail()});
+ const seek=s=>{a.currentTime=Math.max(0,Math.min(s,a.duration||t.dur));draw()};
+ b.onclick=()=>a.paused?play():a.pause();
+ w.onclick=e=>{const r=w.getBoundingClientRect();seek((e.clientX-r.left)/r.width*(a.duration||t.dur));play()};
+ w.onkeydown=e=>{if(e.key==='ArrowRight')seek(a.currentTime+5);else if(e.key==='ArrowLeft')seek(a.currentTime-5);else return;e.preventDefault()};
+ a.onplay=()=>{P.forEach(o=>o!==a&&o.pause());state()};a.onpause=state;a.ontimeupdate=draw;a.onloadedmetadata=draw;a.onerror=fail;
+ a.onended=()=>{a.currentTime=0;if(P[i+1])P[i+1].play().catch(()=>{})};
+ queueMicrotask(()=>{draw();state()});
+ return a;
+});
+</script>
